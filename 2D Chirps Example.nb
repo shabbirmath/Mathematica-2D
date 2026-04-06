@@ -1,0 +1,1082 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     41029,       1074]
+NotebookOptionsPosition[     39458,       1046]
+NotebookOutlinePosition[     39909,       1064]
+CellTagsIndexPosition[     39866,       1061]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"Clear", "[", 
+   RowBox[{
+   "n", ",", "n1", ",", "c", ",", "opt", ",", "f", ",", "t", ",", "phi", ",", 
+    "phibar", ",", "ck", ",", "appr", ",", "err", ",", "fnorm"}], "]"}], ";", 
+  RowBox[{"p", "=", "1.0"}], ";", 
+  RowBox[{"n", "=", "5"}], ";", 
+  RowBox[{"q", "=", "0.8"}], ";", 
+  RowBox[{"a", "=", "1.2"}], ";", 
+  RowBox[{"b", "=", "0.5"}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"opt", "=", 
+   RowBox[{"N", "[", 
+    RowBox[{"ArcTan", "[", 
+     RowBox[{"1", "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "Pi", " ", "q"}], ")"}]}], "]"}], "]"}]}], ";", 
+  RowBox[{"opt1", "=", 
+   RowBox[{"N", "[", 
+    RowBox[{"ArcTan", "[", 
+     RowBox[{"1", "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "Pi", " ", "q"}], ")"}]}], "]"}], "]"}]}], ";", 
+  RowBox[{"opt2", "=", 
+   RowBox[{"N", "[", 
+    RowBox[{"ArcTan", "[", 
+     RowBox[{"1", "/", 
+      RowBox[{"(", 
+       RowBox[{"2", "Pi", " ", "b"}], ")"}]}], "]"}], "]"}]}], ";", 
+  RowBox[{
+   RowBox[{"f", "[", "t_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"(", 
+        RowBox[{"1", "/", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", 
+           RowBox[{"p", "^", "2"}]}], ")"}]}], ")"}]}], " ", 
+      RowBox[{"t", "^", "2"}]}], "]"}], 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "I"}], " ", "Pi", " ", "q", " ", 
+      RowBox[{"t", "^", "2"}]}], "]"}]}]}], ";", 
+  RowBox[{
+   RowBox[{"g", "[", "u_", "]"}], ":=", 
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"(", 
+        RowBox[{"1", "/", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", 
+           RowBox[{"a", "^", "2"}]}], ")"}]}], ")"}]}], " ", 
+      RowBox[{"u", "^", "2"}]}], "]"}], 
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", "I"}], " ", "Pi", " ", "b", " ", 
+      RowBox[{"u", "^", "2"}]}], "]"}]}]}], ";", 
+  RowBox[{
+   RowBox[{"f", "[", 
+    RowBox[{"t_", ",", "u_"}], "]"}], ":=", 
+   RowBox[{
+    RowBox[{"f", "[", "t", "]"}], 
+    RowBox[{"g", "[", "u", "]"}]}]}], ";", 
+  RowBox[{"Plot3D", "[", 
+   RowBox[{
+    RowBox[{"Re", "[", 
+     RowBox[{"f", "[", 
+      RowBox[{"t", ",", "u"}], "]"}], "]"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"t", ",", 
+      RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+    RowBox[{"{", 
+     RowBox[{"u", ",", 
+      RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+    RowBox[{"ClippingStyle", "\[Rule]", "None"}], ",", 
+    RowBox[{"Axes", "\[Rule]", "True"}], ",", 
+    RowBox[{"PlotRange", " ", "\[Rule]", "All"}], ",", 
+    RowBox[{"AxesLabel", "\[Rule]", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"Style", "[", 
+        RowBox[{"x", ",", "Black", ",", 
+         RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+       RowBox[{"Style", "[", 
+        RowBox[{"y", ",", "Black", ",", 
+         RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+       RowBox[{"Rotate", "[", 
+        RowBox[{
+         RowBox[{"Style", "[", 
+          RowBox[{"\"\<f(x,y)\>\"", ",", "Black", ",", "14"}], "]"}], ",", 
+         RowBox[{"90", "Degree"}]}], "]"}]}], "}"}]}], ",", 
+    RowBox[{"FaceGrids", "->", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", " ", "0", ",", " ", 
+         RowBox[{"-", "1"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}], "}"}]}], ",", 
+    RowBox[{"Boxed", " ", "->", "False"}], ",", 
+    RowBox[{"AspectRatio", "\[Rule]", "1"}], ",", 
+    RowBox[{"AxesStyle", "\[Rule]", 
+     RowBox[{"Directive", "[", 
+      RowBox[{"Black", ",", "9"}], "]"}]}], ",", 
+    RowBox[{"Ticks", "\[Rule]", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "3"}], ",", 
+         RowBox[{"-", "2"}], ",", 
+         RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], 
+       ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"-", "3"}], ",", 
+         RowBox[{"-", "2"}], ",", 
+         RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], 
+       ",", "Automatic"}], "}"}]}]}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.687169598028165*^9, 3.687169656235693*^9}, {
+   3.6871696893554363`*^9, 3.6871697201552753`*^9}, {3.688293410525345*^9, 
+   3.688293431053256*^9}, {3.690721570802492*^9, 3.690721573378302*^9}, {
+   3.690722210894306*^9, 3.690722211486086*^9}, {3.6907235991726027`*^9, 
+   3.690723625556014*^9}, 3.693313759784601*^9, 3.702221733783209*^9, {
+   3.733461347447769*^9, 3.733461348343412*^9}, {3.983965266496067*^9, 
+   3.9839652962273655`*^9}},
+ CellLabel->"In[14]:=",ExpressionUUID->"c1c363a8-6497-40cb-a0c3-320bc50d0d5d"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"phi1", "[", 
+    RowBox[{"alpha_", ",", "k_", ",", "t_"}], "]"}], ":=", " ", 
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"(", 
+        RowBox[{"I", "/", "2"}], ")"}]}], 
+      RowBox[{"t", "^", "2"}], 
+      RowBox[{"Cot", "[", "alpha", "]"}]}], "]"}], 
+    RowBox[{"Exp", "[", 
+     RowBox[{"I", " ", "k", " ", "t"}], " ", "]"}]}]}], ";", 
+  RowBox[{
+   RowBox[{"phibar1", "[", 
+    RowBox[{"alpha_", ",", "k_", ",", "t_"}], "]"}], ":=", 
+   RowBox[{"Conjugate", "[", 
+    RowBox[{"phi1", "[", 
+     RowBox[{"alpha", ",", "k", ",", "t"}], "]"}], "]"}]}], ";", 
+  RowBox[{
+   RowBox[{"phi2", "[", 
+    RowBox[{"beta_", ",", "m_", ",", "u_"}], "]"}], ":=", " ", 
+   RowBox[{
+    RowBox[{"Exp", "[", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"(", 
+        RowBox[{"I", "/", "2"}], ")"}]}], 
+      RowBox[{"u", "^", "2"}], 
+      RowBox[{"Cot", "[", "beta", "]"}]}], "]"}], 
+    RowBox[{"Exp", "[", 
+     RowBox[{"I", " ", "m", " ", "u"}], " ", "]"}]}]}], ";", 
+  RowBox[{
+   RowBox[{"phibar2", "[", 
+    RowBox[{"beta_", ",", "m_", ",", "u_"}], "]"}], ":=", 
+   RowBox[{"Conjugate", "[", 
+    RowBox[{"phi2", "[", 
+     RowBox[{"beta", ",", "m", ",", "u"}], "]"}], "]"}]}], ";", 
+  RowBox[{
+   RowBox[{"phi2D", "[", 
+    RowBox[{
+    "alpha_", ",", "beta_", ",", "k_", ",", "m_", ",", "t_", ",", "u_"}], 
+    "]"}], ":=", 
+   RowBox[{
+    RowBox[{"phi1", "[", 
+     RowBox[{"alpha", ",", "k", ",", "t"}], "]"}], 
+    RowBox[{"phi2", "[", 
+     RowBox[{"beta", ",", "m", ",", "u"}], "]"}]}]}], ";", 
+  RowBox[{
+   RowBox[{"appr2D", "[", 
+    RowBox[{"n_", ",", "alpha_", ",", "beta_", ",", "t_", ",", "u_"}], "]"}], 
+   ":=", 
+   RowBox[{
+    RowBox[{"Sum", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           SuperscriptBox[
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], 
+            RowBox[{"1", "/", "4"}]], " ", 
+           SuperscriptBox["\[ExponentialE]", 
+            RowBox[{"-", 
+             FractionBox[
+              RowBox[{"\[ImaginaryI]", " ", 
+               SuperscriptBox["k", "2"], " ", 
+               SuperscriptBox["p", "2"]}], 
+              RowBox[{
+               RowBox[{"2", " ", "\[ImaginaryI]"}], "-", 
+               RowBox[{"4", " ", 
+                SuperscriptBox["p", "2"], " ", "\[Pi]", " ", "q"}], "+", 
+               RowBox[{"2", " ", 
+                SuperscriptBox["p", "2"], " ", 
+                RowBox[{"Cot", "[", "alpha", "]"}]}]}]]}]], " ", "p", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", 
+              RowBox[{"Erfi", "[", 
+               FractionBox[
+                RowBox[{
+                 SuperscriptBox[
+                  RowBox[{"(", 
+                   RowBox[{"-", "1"}], ")"}], 
+                  RowBox[{"3", "/", "4"}]], " ", 
+                 RowBox[{"(", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"-", "\[ImaginaryI]"}], " ", "\[Pi]"}], "+", 
+                   RowBox[{
+                    SuperscriptBox["p", "2"], " ", 
+                    RowBox[{"(", 
+                    RowBox[{"k", "+", 
+                    RowBox[{"2", " ", 
+                    SuperscriptBox["\[Pi]", "2"], " ", "q"}]}], ")"}]}], "-", 
+                   RowBox[{
+                    SuperscriptBox["p", "2"], " ", "\[Pi]", " ", 
+                    RowBox[{"Cot", "[", "alpha", "]"}]}]}], ")"}]}], 
+                RowBox[{"p", " ", 
+                 SqrtBox[
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"-", "2"}], " ", "\[ImaginaryI]"}], "+", 
+                   RowBox[{"4", " ", 
+                    SuperscriptBox["p", "2"], " ", "\[Pi]", " ", "q"}], "-", 
+                   RowBox[{"2", " ", 
+                    SuperscriptBox["p", "2"], " ", 
+                    RowBox[{"Cot", "[", "alpha", "]"}]}]}]]}]], "]"}]}], "+", 
+             RowBox[{"Erfi", "[", 
+              FractionBox[
+               RowBox[{
+                SuperscriptBox[
+                 RowBox[{"(", 
+                  RowBox[{"-", "1"}], ")"}], 
+                 RowBox[{"3", "/", "4"}]], " ", 
+                RowBox[{"(", 
+                 RowBox[{
+                  RowBox[{"\[ImaginaryI]", " ", "\[Pi]"}], "+", 
+                  RowBox[{
+                   SuperscriptBox["p", "2"], " ", 
+                   RowBox[{"(", 
+                    RowBox[{"k", "-", 
+                    RowBox[{"2", " ", 
+                    SuperscriptBox["\[Pi]", "2"], " ", "q"}]}], ")"}]}], "+", 
+                  RowBox[{
+                   SuperscriptBox["p", "2"], " ", "\[Pi]", " ", 
+                   RowBox[{"Cot", "[", "alpha", "]"}]}]}], ")"}]}], 
+               RowBox[{"p", " ", 
+                SqrtBox[
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"-", "2"}], " ", "\[ImaginaryI]"}], "+", 
+                  RowBox[{"4", " ", 
+                   SuperscriptBox["p", "2"], " ", "\[Pi]", " ", "q"}], "-", 
+                  RowBox[{"2", " ", 
+                   SuperscriptBox["p", "2"], " ", 
+                   RowBox[{"Cot", "[", "alpha", "]"}]}]}]]}]], "]"}]}], 
+            ")"}]}], ")"}], "/", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", 
+           SqrtBox[
+            RowBox[{"2", " ", "\[Pi]"}]], " ", 
+           SqrtBox[
+            RowBox[{
+             RowBox[{"-", "\[ImaginaryI]"}], "+", 
+             RowBox[{"2", " ", 
+              SuperscriptBox["p", "2"], " ", "\[Pi]", " ", "q"}], "-", 
+             RowBox[{
+              SuperscriptBox["p", "2"], " ", 
+              RowBox[{"Cot", "[", "alpha", "]"}]}]}]]}], ")"}]}], ")"}], 
+       RowBox[{"phi1", "[", 
+        RowBox[{"alpha", ",", "k", ",", "t"}], "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", 
+        RowBox[{"-", "n"}], ",", "n"}], "}"}]}], "]"}], 
+    RowBox[{"Sum", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           SuperscriptBox[
+            RowBox[{"(", 
+             RowBox[{"-", "1"}], ")"}], 
+            RowBox[{"1", "/", "4"}]], " ", 
+           SuperscriptBox["\[ExponentialE]", 
+            RowBox[{"-", 
+             FractionBox[
+              RowBox[{"\[ImaginaryI]", " ", 
+               SuperscriptBox["m", "2"], " ", 
+               SuperscriptBox["a", "2"]}], 
+              RowBox[{
+               RowBox[{"2", " ", "\[ImaginaryI]"}], "-", 
+               RowBox[{"4", " ", 
+                SuperscriptBox["a", "2"], " ", "\[Pi]", " ", "b"}], "+", 
+               RowBox[{"2", " ", 
+                SuperscriptBox["a", "2"], " ", 
+                RowBox[{"Cot", "[", "beta", "]"}]}]}]]}]], " ", "a", " ", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"-", 
+              RowBox[{"Erfi", "[", 
+               FractionBox[
+                RowBox[{
+                 SuperscriptBox[
+                  RowBox[{"(", 
+                   RowBox[{"-", "1"}], ")"}], 
+                  RowBox[{"3", "/", "4"}]], " ", 
+                 RowBox[{"(", 
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"-", "\[ImaginaryI]"}], " ", "\[Pi]"}], "+", 
+                   RowBox[{
+                    SuperscriptBox["a", "2"], " ", 
+                    RowBox[{"(", 
+                    RowBox[{"m", "+", 
+                    RowBox[{"2", " ", 
+                    SuperscriptBox["\[Pi]", "2"], " ", "b"}]}], ")"}]}], "-", 
+                   RowBox[{
+                    SuperscriptBox["a", "2"], " ", "\[Pi]", " ", 
+                    RowBox[{"Cot", "[", "beta", "]"}]}]}], ")"}]}], 
+                RowBox[{"a", " ", 
+                 SqrtBox[
+                  RowBox[{
+                   RowBox[{
+                    RowBox[{"-", "2"}], " ", "\[ImaginaryI]"}], "+", 
+                   RowBox[{"4", " ", 
+                    SuperscriptBox["a", "2"], " ", "\[Pi]", " ", "b"}], "-", 
+                   RowBox[{"2", " ", 
+                    SuperscriptBox["a", "2"], " ", 
+                    RowBox[{"Cot", "[", "beta", "]"}]}]}]]}]], "]"}]}], "+", 
+             RowBox[{"Erfi", "[", 
+              FractionBox[
+               RowBox[{
+                SuperscriptBox[
+                 RowBox[{"(", 
+                  RowBox[{"-", "1"}], ")"}], 
+                 RowBox[{"3", "/", "4"}]], " ", 
+                RowBox[{"(", 
+                 RowBox[{
+                  RowBox[{"\[ImaginaryI]", " ", "\[Pi]"}], "+", 
+                  RowBox[{
+                   SuperscriptBox["a", "2"], " ", 
+                   RowBox[{"(", 
+                    RowBox[{"m", "-", 
+                    RowBox[{"2", " ", 
+                    SuperscriptBox["\[Pi]", "2"], " ", "b"}]}], ")"}]}], "+", 
+                  RowBox[{
+                   SuperscriptBox["a", "2"], " ", "\[Pi]", " ", 
+                   RowBox[{"Cot", "[", "beta", "]"}]}]}], ")"}]}], 
+               RowBox[{"a", " ", 
+                SqrtBox[
+                 RowBox[{
+                  RowBox[{
+                   RowBox[{"-", "2"}], " ", "\[ImaginaryI]"}], "+", 
+                  RowBox[{"4", " ", 
+                   SuperscriptBox["a", "2"], " ", "\[Pi]", " ", "b"}], "-", 
+                  RowBox[{"2", " ", 
+                   SuperscriptBox["a", "2"], " ", 
+                   RowBox[{"Cot", "[", "beta", "]"}]}]}]]}]], "]"}]}], 
+            ")"}]}], ")"}], "/", 
+         RowBox[{"(", 
+          RowBox[{"2", " ", 
+           SqrtBox[
+            RowBox[{"2", " ", "\[Pi]"}]], " ", 
+           SqrtBox[
+            RowBox[{
+             RowBox[{"-", "\[ImaginaryI]"}], "+", 
+             RowBox[{"2", " ", 
+              SuperscriptBox["a", "2"], " ", "\[Pi]", " ", "b"}], "-", 
+             RowBox[{
+              SuperscriptBox["a", "2"], " ", 
+              RowBox[{"Cot", "[", "beta", "]"}]}]}]]}], ")"}]}], ")"}], 
+       RowBox[{"phi2", "[", 
+        RowBox[{"beta", ",", "m", ",", "u"}], "]"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"m", ",", 
+        RowBox[{"-", "n"}], ",", "n"}], "}"}]}], "]"}]}]}], ";"}]], "Input",
+ CellChangeTimes->{{3.97497116178398*^9, 3.974971302083784*^9}, 
+   3.9839654935698547`*^9},
+ CellLabel->"In[16]:=",ExpressionUUID->"c8a0a3d6-8397-402a-9ca7-57ebe77024fd"],
+
+Cell[BoxData[
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", "opt1", ",", "opt2", ",", "t", ",", "u"}], "]"}], 
+    "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"ClippingStyle", "\[Rule]", "None"}], ",", 
+   RowBox[{"Axes", "\[Rule]", "True"}], ",", 
+   RowBox[{"PlotRange", " ", "\[Rule]", "All"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Rotate", "[", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{"\"\<FrFS approximation\>\"", ",", "Black", ",", "14"}], 
+         "]"}], ",", 
+        RowBox[{"90", "Degree"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"FaceGrids", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "0", ",", " ", 
+        RowBox[{"-", "1"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}], "}"}]}], ",", 
+   RowBox[{"Boxed", " ", "->", "False"}], ",", 
+   RowBox[{"AspectRatio", "\[Rule]", "1"}], ",", 
+   RowBox[{"AxesStyle", "\[Rule]", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "9"}], "]"}]}], ",", 
+   RowBox[{"Ticks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",",
+       "Automatic"}], "}"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.97497149893704*^9, 3.9749715372633233`*^9}, {
+   3.9749716448306723`*^9, 3.9749716504580755`*^9}, 3.9749720792738123`*^9, {
+   3.974972274895364*^9, 3.9749722751939154`*^9}, {3.974972322732973*^9, 
+   3.974972322963711*^9}, {3.974972651107405*^9, 3.9749726565129986`*^9}, {
+   3.9749854217452393`*^9, 3.9749854251549387`*^9}, {3.974985474446726*^9, 
+   3.974985481779764*^9}, {3.97506581315351*^9, 3.9750658445601854`*^9}, {
+   3.9750659306173115`*^9, 3.9750659416983757`*^9}, {3.9750659855836725`*^9, 
+   3.9750659904370856`*^9}, {3.9750696256939535`*^9, 
+   3.9750696321632276`*^9}, {3.9750700211486483`*^9, 3.975070041888322*^9}, {
+   3.9750722320487003`*^9, 3.9750722327700047`*^9}, {3.975072468657835*^9, 
+   3.975072493126158*^9}},
+ CellLabel->"In[17]:=",ExpressionUUID->"24cbf7ec-9783-41df-a713-bd3a83f980e7"],
+
+Cell[BoxData[
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", "opt1", ",", "opt2", ",", "t", ",", "u"}], "]"}], 
+    "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "->", "\"\<Times\>\""}], ",", "14"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+   RowBox[{"Contours", "->", "20"}], ",", 
+   RowBox[{"ContourStyle", "->", "Thick"}], ",", 
+   RowBox[{"ColorFunctionScaling", "->", "True"}], ",", " ", 
+   RowBox[{"Frame", "->", "True"}], ",", 
+   RowBox[{"FrameLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<x\>\"", ",", "16"}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<y\>\"", ",", "16"}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotPoints", "->", "60"}], ",", 
+   RowBox[{"MaxRecursion", "->", "2"}]}], "]"}]], "Input",
+ CellChangeTimes->{
+  3.9750665772931395`*^9, {3.9750669609745884`*^9, 3.9750669743925204`*^9}, {
+   3.9750696382483187`*^9, 3.9750696437818427`*^9}, {3.9750700456950026`*^9, 
+   3.975070050968805*^9}, {3.97507143642471*^9, 3.975071479147151*^9}, {
+   3.9750722436333976`*^9, 3.975072244316203*^9}, {3.975072376364702*^9, 
+   3.9750723828431664`*^9}},
+ CellLabel->"In[16]:=",ExpressionUUID->"cc5e4077-33a3-4b58-881a-570c67c52d64"],
+
+Cell[BoxData[
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"f", "[", 
+     RowBox[{"t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "->", "\"\<Times\>\""}], ",", "14"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+   RowBox[{"Contours", "->", "20"}], ",", 
+   RowBox[{"ContourStyle", "->", "Thick"}], ",", 
+   RowBox[{"ColorFunctionScaling", "->", "True"}], ",", " ", 
+   RowBox[{"Frame", "->", "True"}], ",", 
+   RowBox[{"FrameLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<x\>\"", ",", "16"}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<y\>\"", ",", "16"}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotPoints", "->", "60"}], ",", 
+   RowBox[{"MaxRecursion", "->", "2"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.975067008310525*^9, 3.9750670178192005`*^9}, {
+  3.9750696490127373`*^9, 3.975069656863581*^9}, {3.975070057089925*^9, 
+  3.97507006431474*^9}, {3.9750714977202973`*^9, 3.9750715087724524`*^9}, {
+  3.9750722511689453`*^9, 3.9750722557793226`*^9}, {3.9751133697240195`*^9, 
+  3.975113370589095*^9}},
+ CellLabel->"In[26]:=",ExpressionUUID->"d8aa944d-5aa0-4385-94d4-a077162c86dc"],
+
+Cell[BoxData[
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "3"}], ",", 
+      RowBox[{"Pi", "/", "5"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"ClippingStyle", "\[Rule]", "None"}], ",", 
+   RowBox[{"Axes", "\[Rule]", "True"}], ",", 
+   RowBox[{"PlotRange", " ", "\[Rule]", "All"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Rotate", "[", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{"\"\<FrFS approximation\>\"", ",", "Black", ",", "14"}], 
+         "]"}], ",", 
+        RowBox[{"90", "Degree"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"FaceGrids", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "0", ",", " ", 
+        RowBox[{"-", "1"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}], "}"}]}], ",", 
+   RowBox[{"Boxed", " ", "->", "False"}], ",", 
+   RowBox[{"AspectRatio", "\[Rule]", "1"}], ",", 
+   RowBox[{"AxesStyle", "\[Rule]", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "9"}], "]"}]}], ",", 
+   RowBox[{"Ticks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",",
+       "Automatic"}], "}"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9749723524901805`*^9, 3.97497236422602*^9}, {
+   3.9749726742195735`*^9, 3.974972678318116*^9}, {3.975069661852352*^9, 
+   3.975069666936488*^9}, {3.9750700670241184`*^9, 3.975070073829275*^9}, {
+   3.9750712025598755`*^9, 3.9750712188737164`*^9}, {3.975071357055943*^9, 
+   3.9750713664070115`*^9}, {3.9750722616387634`*^9, 3.97507226226156*^9}, 
+   3.975072517200339*^9},
+ CellLabel->"In[18]:=",ExpressionUUID->"c611d8db-6c34-49c2-856e-75c93220dce2"],
+
+Cell[BoxData[
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "3"}], ",", 
+      RowBox[{"Pi", "/", "5"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "->", "\"\<Times\>\""}], ",", "14"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+   RowBox[{"Contours", "->", "20"}], ",", 
+   RowBox[{"ContourStyle", "->", "Thick"}], ",", 
+   RowBox[{"ColorFunctionScaling", "->", "True"}], ",", " ", 
+   RowBox[{"Frame", "->", "True"}], ",", 
+   RowBox[{"FrameLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<x\>\"", ",", "16"}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<y\>\"", ",", "16"}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotPoints", "->", "60"}], ",", 
+   RowBox[{"MaxRecursion", "->", "2"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9750715292547164`*^9, 3.9750715375483475`*^9}, {
+  3.975072267245982*^9, 3.975072291399433*^9}},
+ CellLabel->"In[19]:=",ExpressionUUID->"595a0bc9-f2c2-474b-b0d6-644f252c4bb1"],
+
+Cell[BoxData[
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "4"}], ",", 
+      RowBox[{"Pi", "/", "8"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"ClippingStyle", "\[Rule]", "None"}], ",", 
+   RowBox[{"Axes", "\[Rule]", "True"}], ",", 
+   RowBox[{"PlotRange", " ", "\[Rule]", "All"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Rotate", "[", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{"\"\<FrFS approximation\>\"", ",", "Black", ",", "14"}], 
+         "]"}], ",", 
+        RowBox[{"90", "Degree"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"FaceGrids", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "0", ",", " ", 
+        RowBox[{"-", "1"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}], "}"}]}], ",", 
+   RowBox[{"Boxed", " ", "->", "False"}], ",", 
+   RowBox[{"AspectRatio", "\[Rule]", "1"}], ",", 
+   RowBox[{"AxesStyle", "\[Rule]", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "9"}], "]"}]}], ",", 
+   RowBox[{"Ticks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",",
+       "Automatic"}], "}"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9750712522600517`*^9, 3.9750712615262985`*^9}, {
+   3.975071371014742*^9, 3.975071375257049*^9}, {3.975072297502222*^9, 
+   3.975072298291906*^9}, 3.975072537399646*^9},
+ CellLabel->"In[20]:=",ExpressionUUID->"6163326a-03af-43ed-bf54-97680038e831"],
+
+Cell[BoxData[
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "4"}], ",", 
+      RowBox[{"Pi", "/", "8"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "->", "\"\<Times\>\""}], ",", "14"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+   RowBox[{"Contours", "->", "20"}], ",", 
+   RowBox[{"ContourStyle", "->", "Thick"}], ",", 
+   RowBox[{"ColorFunctionScaling", "->", "True"}], ",", " ", 
+   RowBox[{"Frame", "->", "True"}], ",", 
+   RowBox[{"FrameLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<x\>\"", ",", "16"}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<y\>\"", ",", "16"}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotPoints", "->", "60"}], ",", 
+   RowBox[{"MaxRecursion", "->", "2"}]}], "]"}]], "Input",
+ CellChangeTimes->{
+  3.975071565302824*^9, {3.9750723050548477`*^9, 3.975072312470596*^9}},
+ CellLabel->"In[21]:=",ExpressionUUID->"ec9bbd27-0e42-417d-a2d4-b4a7f2d56af2"],
+
+Cell[BoxData[
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "7"}], ",", 
+      RowBox[{"Pi", "/", "10"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"ClippingStyle", "\[Rule]", "None"}], ",", 
+   RowBox[{"Axes", "\[Rule]", "True"}], ",", 
+   RowBox[{"PlotRange", " ", "\[Rule]", "All"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Rotate", "[", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{"\"\<FrFS approximation\>\"", ",", "Black", ",", "14"}], 
+         "]"}], ",", 
+        RowBox[{"90", "Degree"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"FaceGrids", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "0", ",", " ", 
+        RowBox[{"-", "1"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}], "}"}]}], ",", 
+   RowBox[{"Boxed", " ", "->", "False"}], ",", 
+   RowBox[{"AspectRatio", "\[Rule]", "1"}], ",", 
+   RowBox[{"AxesStyle", "\[Rule]", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "9"}], "]"}]}], ",", 
+   RowBox[{"Ticks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",",
+       "Automatic"}], "}"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.9750712692820425`*^9, 3.9750712803810644`*^9}, {
+   3.97507231713006*^9, 3.9750723177446413`*^9}, 3.9750725495199437`*^9},
+ CellLabel->"In[22]:=",ExpressionUUID->"476d09c3-fe68-44df-8b8f-d1ec6c465af9"],
+
+Cell[BoxData[
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "7"}], ",", 
+      RowBox[{"Pi", "/", "10"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "->", "\"\<Times\>\""}], ",", "14"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+   RowBox[{"Contours", "->", "20"}], ",", 
+   RowBox[{"ContourStyle", "->", "Thick"}], ",", 
+   RowBox[{"ColorFunctionScaling", "->", "True"}], ",", " ", 
+   RowBox[{"Frame", "->", "True"}], ",", 
+   RowBox[{"FrameLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<x\>\"", ",", "16"}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<y\>\"", ",", "16"}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotPoints", "->", "60"}], ",", 
+   RowBox[{"MaxRecursion", "->", "2"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.975071578380124*^9, 3.97507158194075*^9}, {
+  3.975072321289671*^9, 3.9750723286240325`*^9}},
+ CellLabel->"In[23]:=",ExpressionUUID->"3c7051ac-d92c-4add-a05e-4b1fbd32839a"],
+
+Cell[BoxData[
+ RowBox[{"Plot3D", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "2"}], ",", 
+      RowBox[{"Pi", "/", "2"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"ClippingStyle", "\[Rule]", "None"}], ",", 
+   RowBox[{"Axes", "\[Rule]", "True"}], ",", 
+   RowBox[{"PlotRange", " ", "\[Rule]", "All"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Rotate", "[", 
+       RowBox[{
+        RowBox[{"Style", "[", 
+         RowBox[{"\"\<FrFS approximation\>\"", ",", "Black", ",", "14"}], 
+         "]"}], ",", 
+        RowBox[{"90", "Degree"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"FaceGrids", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "0", ",", " ", 
+        RowBox[{"-", "1"}]}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", " ", "0", ",", " ", "0"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "1", ",", " ", "0"}], "}"}]}], "}"}]}], ",", 
+   RowBox[{"Boxed", " ", "->", "False"}], ",", 
+   RowBox[{"AspectRatio", "\[Rule]", "1"}], ",", 
+   RowBox[{"AxesStyle", "\[Rule]", 
+    RowBox[{"Directive", "[", 
+     RowBox[{"Black", ",", "9"}], "]"}]}], ",", 
+   RowBox[{"Ticks", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "3"}], ",", 
+        RowBox[{"-", "2"}], ",", 
+        RowBox[{"-", "1"}], ",", "0", ",", "1", ",", "2", ",", "3"}], "}"}], ",",
+       "Automatic"}], "}"}]}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.975071390591541*^9, 3.97507139557659*^9}, {
+   3.975072331849478*^9, 3.975072332475005*^9}, 3.9750725569978924`*^9},
+ CellLabel->"In[24]:=",ExpressionUUID->"c6178f01-3bd3-42fe-8bf3-937dc7d670b5"],
+
+Cell[BoxData[
+ RowBox[{"ContourPlot", "[", 
+  RowBox[{
+   RowBox[{"Re", "[", 
+    RowBox[{"appr2D", "[", 
+     RowBox[{"n", ",", 
+      RowBox[{"Pi", "/", "2"}], ",", 
+      RowBox[{"Pi", "/", "2"}], ",", "t", ",", "u"}], "]"}], "]"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"t", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"u", ",", 
+     RowBox[{"-", "3"}], ",", "3"}], "}"}], ",", 
+   RowBox[{"AxesLabel", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"x", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"y", ",", "Black", ",", 
+        RowBox[{"FontSize", "\[Rule]", "12"}]}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"LabelStyle", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"FontFamily", "->", "\"\<Times\>\""}], ",", "14"}], "}"}]}], ",", 
+   RowBox[{"PlotLegends", "->", "Automatic"}], ",", 
+   RowBox[{"Contours", "->", "20"}], ",", 
+   RowBox[{"ContourStyle", "->", "Thick"}], ",", 
+   RowBox[{"ColorFunctionScaling", "->", "True"}], ",", " ", 
+   RowBox[{"Frame", "->", "True"}], ",", 
+   RowBox[{"FrameLabel", "->", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<x\>\"", ",", "16"}], "]"}], ",", 
+      RowBox[{"Style", "[", 
+       RowBox[{"\"\<y\>\"", ",", "16"}], "]"}]}], "}"}]}], ",", 
+   RowBox[{"PlotRange", "->", "All"}], ",", 
+   RowBox[{"PlotPoints", "->", "60"}], ",", 
+   RowBox[{"MaxRecursion", "->", "2"}]}], "]"}]], "Input",
+ CellChangeTimes->{{3.975071588611074*^9, 3.9750715924710827`*^9}, {
+  3.975072336294816*^9, 3.975072343358569*^9}},
+ CellLabel->"In[25]:=",ExpressionUUID->"f8839f0f-c904-4d8c-9644-e1daae2c296b"]
+},
+WindowSize->{1024.5, 513.75},
+WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+DockedCells->{},
+Magnification:>1.25 Inherited,
+FrontEndVersion->"14.3 for Microsoft Windows (64-bit) (July 8, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"73736931-4948-3a4b-ba4f-2820ddcb46d0"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 4792, 134, 415, "Input",ExpressionUUID->"c1c363a8-6497-40cb-a0c3-320bc50d0d5d"],
+Cell[5353, 156, 10276, 265, 744, "Input",ExpressionUUID->"c8a0a3d6-8397-402a-9ca7-57ebe77024fd"],
+Cell[15632, 423, 3008, 72, 154, "Input",ExpressionUUID->"24cbf7ec-9783-41df-a713-bd3a83f980e7"],
+Cell[18643, 497, 1933, 47, 130, "Input",ExpressionUUID->"cc5e4077-33a3-4b58-881a-570c67c52d64"],
+Cell[20579, 546, 1856, 45, 130, "Input",ExpressionUUID->"d8aa944d-5aa0-4385-94d4-a077162c86dc"],
+Cell[22438, 593, 2689, 68, 154, "Input",ExpressionUUID->"c611d8db-6c34-49c2-856e-75c93220dce2"],
+Cell[25130, 663, 1745, 44, 130, "Input",ExpressionUUID->"595a0bc9-f2c2-474b-b0d6-644f252c4bb1"],
+Cell[26878, 709, 2485, 65, 154, "Input",ExpressionUUID->"6163326a-03af-43ed-bf54-97680038e831"],
+Cell[29366, 776, 1719, 44, 130, "Input",ExpressionUUID->"ec9bbd27-0e42-417d-a2d4-b4a7f2d56af2"],
+Cell[31088, 822, 2439, 64, 154, "Input",ExpressionUUID->"476d09c3-fe68-44df-8b8f-d1ec6c465af9"],
+Cell[33530, 888, 1743, 44, 130, "Input",ExpressionUUID->"3c7051ac-d92c-4add-a05e-4b1fbd32839a"],
+Cell[35276, 934, 2432, 64, 154, "Input",ExpressionUUID->"c6178f01-3bd3-42fe-8bf3-937dc7d670b5"],
+Cell[37711, 1000, 1743, 44, 130, "Input",ExpressionUUID->"f8839f0f-c904-4d8c-9644-e1daae2c296b"]
+}
+]
+*)
+
